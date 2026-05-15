@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang – InfoNesia</title>
+  <style>
+/* === Reset & Base === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a73e8;--primary-dk:#1558b0;--accent:#f4a261;
+  --dark:#1e1e2e;--dark2:#2a2a3d;--light:#f8f9fc;--white:#ffffff;
+  --gray:#6b7280;--gray-lt:#e5e7eb;--text:#1f2937;
+  --radius:12px;--shadow:0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.15);--transition:0.3s ease;
+  --font-main:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-main);color:var(--text);background:var(--light);line-height:1.7;font-size:16px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+section{padding:5rem 0}
+.container{width:90%;max-width:1200px;margin:0 auto}
+.section-title{font-size:2rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.section-subtitle{color:var(--gray);font-size:1.05rem;margin-bottom:2.5rem}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.badge{display:inline-block;background:var(--primary);color:#fff;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;transition:var(--transition);border:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dk);transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#e08c4a;transform:translateY(-2px)}
+/* === Navbar === */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray-lt);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;color:var(--primary)}
+.nav-logo span{color:var(--accent)}
+.nav-logo .logo-icon{width:38px;height:38px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:.3rem}
+.nav-links a{padding:.45rem 1rem;border-radius:8px;font-weight:500;font-size:.95rem;color:var(--text);transition:var(--transition)}
+.nav-links a:hover,.nav-links a.active{background:var(--primary);color:#fff}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:26px;height:3px;background:var(--dark);border-radius:3px;transition:var(--transition)}
+/* === Page Header === */
+.page-header{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);color:#fff;padding:4rem 0 3rem;text-align:center;position:relative;overflow:hidden}
+.page-header h1{font-size:2.5rem;font-weight:800;margin-bottom:.5rem;position:relative}
+.page-header p{color:#94a3b8;font-size:1.05rem;position:relative}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;font-size:.85rem;color:#64748b;position:relative}
+.breadcrumb a{color:#93c5fd}
+.breadcrumb a:hover{color:#fff}
+/* === About === */
+.about-intro{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-visual{position:relative}
+.about-img-main{background:linear-gradient(135deg,var(--primary),var(--primary-dk));border-radius:20px;height:380px;display:flex;align-items:center;justify-content:center;font-size:6rem;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.about-img-main::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent)}
+.about-badge-float{position:absolute;bottom:-20px;right:-20px;background:var(--accent);color:#fff;padding:1rem 1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center}
+.about-badge-float h3{font-size:1.8rem;font-weight:800}
+.about-badge-float p{font-size:.8rem;margin:0}
+.about-content h2{font-size:2rem;font-weight:800;margin-bottom:1rem;color:var(--dark)}
+.about-content p{color:var(--gray);margin-bottom:1rem}
+.about-features{margin:1.5rem 0;display:flex;flex-direction:column;gap:.8rem}
+.feature-item{display:flex;align-items:flex-start;gap:12px}
+.feature-icon{width:40px;height:40px;flex-shrink:0;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.feature-item h4{font-size:.95rem;font-weight:700;margin-bottom:.2rem}
+.feature-item p{font-size:.85rem;color:var(--gray);margin:0}
+/* === Visi Misi === */
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.vm-card{border-radius:var(--radius);padding:2rem;border:1px solid var(--gray-lt)}
+.vm-card.visi{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe}
+.vm-card.misi{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0}
+.vm-icon{font-size:2.5rem;margin-bottom:1rem}
+.vm-card h3{font-size:1.3rem;font-weight:800;margin-bottom:.8rem;color:var(--dark)}
+.vm-card p{color:var(--gray);font-size:.95rem}
+.vm-card ul{padding-left:1.2rem;list-style:disc}
+.vm-card ul li{color:var(--gray);font-size:.9rem;margin-bottom:.4rem}
+/* === Profile === */
+.profile-card{background:var(--white);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);max-width:700px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr}
+.profile-left{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.profile-avatar{width:120px;height:120px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:1rem;border:4px solid rgba(255,255,255,.2)}
+.profile-left h3{font-size:1.2rem;font-weight:800;margin-bottom:.3rem}
+.profile-left .role{font-size:.85rem;color:#93c5fd;margin-bottom:1.5rem}
+.profile-socials{display:flex;gap:.5rem}
+.profile-socials a{width:34px;height:34px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#94a3b8;transition:var(--transition)}
+.profile-socials a:hover{background:var(--primary);color:#fff}
+.profile-right{padding:2.5rem}
+.profile-right h4{font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--dark)}
+.info-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem}
+.info-row{display:flex;gap:.8rem;font-size:.9rem}
+.info-row .label{color:var(--gray);min-width:100px}
+.info-row .value{font-weight:600;color:var(--dark)}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{background:#eff6ff;color:var(--primary);font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:20px}
+/* === Info Cards === */
+.info-card{background:var(--light);border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;border:1px solid var(--gray-lt);transition:var(--transition)}
+.info-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.info-number{font-size:3rem;font-weight:900;color:var(--primary);line-height:1;margin-bottom:.3rem}
+.info-card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--dark)}
+.info-card p{font-size:.85rem;color:var(--gray)}
+/* === Newsletter === */
+.newsletter{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dk) 100%);color:#fff;padding:4rem 0;text-align:center}
+.newsletter h2{font-size:2rem;font-weight:800;margin-bottom:.5rem}
+.newsletter p{color:#bfdbfe;margin-bottom:2rem;font-size:1.05rem}
+.newsletter-form{display:flex;gap:.8rem;max-width:480px;margin:0 auto}
+.newsletter-form input{flex:1;padding:.8rem 1.2rem;border-radius:8px;border:none;font-size:.95rem;outline:none}
+/* === Footer === */
+footer{background:var(--dark);color:#cbd5e1;padding:4rem 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .nav-logo{margin-bottom:1rem}
+.footer-brand p{font-size:.9rem;color:#94a3b8;line-height:1.7;margin-bottom:1.2rem}
+.social-links{display:flex;gap:.6rem}
+.social-link{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#94a3b8;transition:var(--transition)}
+.social-link:hover{background:var(--primary);color:#fff}
+.footer-col h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--primary);display:inline-block}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{font-size:.88rem;color:#94a3b8;transition:var(--transition)}
+.footer-col ul li a:hover{color:var(--accent);padding-left:4px}
+.footer-bottom{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:#64748b}
+/* === Responsive === */
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  section{padding:3.5rem 0}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;border-bottom:1px solid var(--gray-lt);box-shadow:0 8px 20px rgba(0,0,0,.1);gap:.3rem}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:.7rem 1rem}
+  .nav-toggle{display:flex}
+  .navbar{position:relative}
+  .about-grid{grid-template-columns:1fr}
+  .about-badge-float{position:static;margin-top:1rem;display:inline-block}
+  .vm-grid{grid-template-columns:1fr}
+  .profile-card{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .newsletter-form{flex-direction:column}
+  .section-title{font-size:1.6rem}
+  .page-header h1{font-size:1.8rem}
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">IN</div>
+        Info<span>Nesia</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html" class="active">Tentang</a></li>
+        <li><a href="konten.html">Artikel</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+      <div class="nav-toggle" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Tentang InfoNesia</h1>
+      <p>Mengenal lebih dekat platform media informasi digital kami</p>
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a><span>›</span><span>Tentang</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT INTRO ===== -->
+  <section class="about-intro">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-img-main">📰</div>
+          <div class="about-badge-float">
+            <h3>2025</h3>
+            <p>Tahun Berdiri</p>
+          </div>
+        </div>
+        <div class="about-content">
+          <span class="badge">Tentang Kami</span>
+          <h2>Apa itu InfoNesia?</h2>
+          <p><strong>InfoNesia</strong> adalah platform media informasi digital yang didirikan sebagai proyek tugas individu mata kuliah Teknologi Informasi. Website ini hadir dengan misi menyebarkan informasi yang akurat, edukatif, dan mudah dipahami oleh seluruh lapisan masyarakat Indonesia.</p>
+          <p>Di era digital yang penuh dengan informasi, InfoNesia berkomitmen untuk menjadi sumber referensi terpercaya yang menyajikan konten berkualitas tinggi seputar teknologi, sains, kesehatan, pendidikan, dan lingkungan hidup.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">✅</div>
+              <div><h4>Konten Terverifikasi</h4><p>Setiap artikel ditulis berdasarkan sumber yang dapat dipercaya dan diverifikasi.</p></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🎯</div>
+              <div><h4>Fokus Edukatif</h4><p>Konten dirancang untuk meningkatkan literasi digital dan pengetahuan pembaca.</p></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">📱</div>
+              <div><h4>Aksesibel di Semua Perangkat</h4><p>Desain responsif memastikan kenyamanan membaca di desktop maupun mobile.</p></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🆓</div>
+              <div><h4>Gratis &amp; Terbuka</h4><p>Semua konten dapat diakses secara gratis tanpa perlu berlangganan berbayar.</p></div>
+            </div>
+          </div>
+          <a href="konten.html" class="btn btn-primary">Jelajahi Artikel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISI MISI ===== -->
+  <section style="background:var(--light);padding:5rem 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Arah &amp; Tujuan</span>
+        <h2 class="section-title">Visi &amp; Misi</h2>
+        <p class="section-subtitle">Landasan yang mengarahkan setiap konten yang kami hadirkan</p>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card visi">
+          <div class="vm-icon">🔭</div>
+          <h3>Visi</h3>
+          <p>Menjadi platform media informasi digital terdepan di Indonesia yang dipercaya sebagai sumber pengetahuan edukatif, inovatif, dan inspiratif bagi generasi muda dan masyarakat luas.</p>
+        </div>
+        <div class="vm-card misi">
+          <div class="vm-icon">🎯</div>
+          <h3>Misi</h3>
+          <ul>
+            <li>Menyajikan informasi yang akurat, faktual, dan mudah dipahami</li>
+            <li>Meningkatkan literasi digital masyarakat Indonesia</li>
+            <li>Menghadirkan konten edukatif yang relevan dan terkini</li>
+            <li>Membangun komunitas pembaca yang kritis dan berpengetahuan</li>
+            <li>Mendorong semangat belajar dan eksplorasi ilmu pengetahuan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROFIL KREATOR ===== -->
+  <section style="background:var(--white);padding:5rem 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Kreator</span>
+        <h2 class="section-title">Profil Mahasiswa</h2>
+        <p class="section-subtitle">Pengelola dan kreator konten InfoNesia</p>
+      </div>
+      <div class="profile-card">
+        <div class="profile-left">
+          <div class="profile-avatar">👨‍💻</div>
+          <h3>Muhammad Fadil</h3>
+          <p class="role">Mahasiswa Teknologi Informasi</p>
+          <div class="profile-socials">
+            <a href="#">▶</a><a href="#">📷</a><a href="#">𝕏</a><a href="#">in</a>
+          </div>
+        </div>
+        <div class="profile-right">
+          <h4>Informasi Akademik</h4>
+          <div class="info-list">
+            <div class="info-row"><span class="label">Nama</span><span class="value">Muhammad Fadil</span></div>
+            <div class="info-row"><span class="label">NIM</span><span class="value">2024XXXXXXX</span></div>
+            <div class="info-row"><span class="label">Program Studi</span><span class="value">Teknologi Informasi</span></div>
+            <div class="info-row"><span class="label">Semester</span><span class="value">2 (Dua)</span></div>
+            <div class="info-row"><span class="label">Mata Kuliah</span><span class="value">Teknologi Informasi</span></div>
+            <div class="info-row"><span class="label">Dosen</span><span class="value">Nama Dosen Pengampu</span></div>
+          </div>
+          <h4 style="margin-top:1.2rem;">Keahlian</h4>
+          <div class="skills-wrap">
+            <span class="skill-tag">HTML &amp; CSS</span>
+            <span class="skill-tag">Web Design</span>
+            <span class="skill-tag">UI/UX</span>
+            <span class="skill-tag">Teknologi Informasi</span>
+            <span class="skill-tag">Digital Media</span>
+            <span class="skill-tag">Content Writing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section style="background:var(--light);padding:4rem 0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Pencapaian</span>
+        <h2 class="section-title">InfoNesia dalam Angka</h2>
+        <p class="section-subtitle">Gambaran singkat pertumbuhan platform kami</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;">
+        <div class="info-card"><div class="info-number">50+</div><h4>Total Artikel</h4><p>Konten edukatif berkualitas</p></div>
+        <div class="info-card"><div class="info-number">8</div><h4>Kategori Topik</h4><p>Beragam bidang ilmu</p></div>
+        <div class="info-card"><div class="info-number">4</div><h4>Halaman Website</h4><p>Navigasi yang lengkap</p></div>
+        <div class="info-card"><div class="info-number">100%</div><h4>Konten Original</h4><p>Ditulis sendiri oleh kreator</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>📬 Berlangganan Newsletter</h2>
+      <p>Dapatkan artikel terbaru langsung di kotak masuk email Anda. Gratis!</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Masukkan alamat email Anda..." />
+        <button type="submit" class="btn btn-accent">Berlangganan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon">IN</div>Info<span>Nesia</span></a>
+          <p>Platform media informasi digital yang menyajikan konten edukatif, akurat, dan terpercaya untuk masyarakat Indonesia.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">▶</a><a href="#" class="social-link">📷</a>
+            <a href="#" class="social-link">♪</a><a href="#" class="social-link">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="konten.html">Artikel</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="konten.html">Teknologi</a></li>
+            <li><a href="konten.html">Sains</a></li>
+            <li><a href="konten.html">Kesehatan</a></li>
+            <li><a href="konten.html">Pendidikan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat &amp; Ketentuan</a></li>
+            <li><a href="#">Pedoman Media</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 InfoNesia. Dibuat untuk Tugas Mata Kuliah Teknologi Informasi.</p>
+        <p>Designed with ❤️ by Mahasiswa TI</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+  </script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfoNesia – Media Informasi Digital</title>
+  <style>
+/* === Reset & Base === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a73e8;--primary-dk:#1558b0;--accent:#f4a261;
+  --dark:#1e1e2e;--dark2:#2a2a3d;--light:#f8f9fc;--white:#ffffff;
+  --gray:#6b7280;--gray-lt:#e5e7eb;--text:#1f2937;
+  --radius:12px;--shadow:0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.15);--transition:0.3s ease;
+  --font-main:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-main);color:var(--text);background:var(--light);line-height:1.7;font-size:16px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+section{padding:5rem 0}
+/* === Utility === */
+.container{width:90%;max-width:1200px;margin:0 auto}
+.section-title{font-size:2rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.section-subtitle{color:var(--gray);font-size:1.05rem;margin-bottom:2.5rem}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.badge{display:inline-block;background:var(--primary);color:#fff;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;transition:var(--transition);border:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dk);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#e08c4a;transform:translateY(-2px)}
+/* === Navbar === */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray-lt);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;color:var(--primary)}
+.nav-logo span{color:var(--accent)}
+.nav-logo .logo-icon{width:38px;height:38px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:.3rem}
+.nav-links a{padding:.45rem 1rem;border-radius:8px;font-weight:500;font-size:.95rem;color:var(--text);transition:var(--transition)}
+.nav-links a:hover,.nav-links a.active{background:var(--primary);color:#fff}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:26px;height:3px;background:var(--dark);border-radius:3px;transition:var(--transition)}
+</style>
+  <style>
+/* === Hero === */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 50%,#1a1a3e 100%);color:#fff;padding:6rem 0 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(26,115,232,.25) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-60px;width:350px;height:350px;background:radial-gradient(circle,rgba(244,162,97,.18) 0%,transparent 70%);border-radius:50%}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(26,115,232,.2);border:1px solid rgba(26,115,232,.4);color:#93c5fd;font-size:.82rem;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:.06em}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.2;margin-bottom:1.2rem}
+.hero h1 .highlight{color:var(--accent)}
+.hero p{font-size:1.1rem;color:#cbd5e1;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1)}
+.stat-item h3{font-size:1.8rem;font-weight:800;color:var(--accent)}
+.stat-item p{font-size:.85rem;color:#94a3b8;margin:0}
+.hero-visual{display:flex;flex-direction:column;gap:1rem}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.2rem 1.5rem;backdrop-filter:blur(6px);transition:var(--transition)}
+.hero-card:hover{transform:translateX(6px);background:rgba(255,255,255,.11)}
+.hero-card-top{display:flex;align-items:center;gap:10px;margin-bottom:.5rem}
+.hero-card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hero-card-icon.blue{background:rgba(26,115,232,.3)}
+.hero-card-icon.orange{background:rgba(244,162,97,.3)}
+.hero-card-icon.green{background:rgba(34,197,94,.3)}
+.hero-card h4{font-size:.95rem;font-weight:600;color:#fff}
+.hero-card p{font-size:.82rem;color:#94a3b8;margin:0}
+/* === Ticker === */
+.ticker-wrap{background:var(--primary);color:#fff;padding:.6rem 0;overflow:hidden}
+.ticker-inner{display:flex;align-items:center;gap:1rem}
+.ticker-label{background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:4px;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0}
+.ticker-text{font-size:.9rem;white-space:nowrap;animation:ticker 30s linear infinite}
+@keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+/* === Featured Articles === */
+.featured{background:var(--white)}
+.articles-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}
+.article-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);border:1px solid var(--gray-lt)}
+.article-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.article-card.featured-main .card-img{height:280px}
+.card-img{height:180px;overflow:hidden;position:relative}
+.card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.card-img-placeholder::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.5))}
+.img-tech{background:linear-gradient(135deg,#1a73e8,#0d47a1)}
+.img-science{background:linear-gradient(135deg,#16a34a,#064e3b)}
+.img-health{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+.img-edu{background:linear-gradient(135deg,#7c3aed,#3b0764)}
+.img-env{background:linear-gradient(135deg,#059669,#064e3b)}
+.img-digital{background:linear-gradient(135deg,#0891b2,#0c4a6e)}
+.card-body{padding:1.3rem}
+.card-meta{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;font-size:.82rem;color:var(--gray)}
+.card-meta .cat{background:#eff6ff;color:var(--primary);padding:2px 8px;border-radius:4px;font-weight:600}
+.card-body h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;line-height:1.4;color:var(--dark)}
+.article-card.featured-main .card-body h3{font-size:1.4rem}
+.card-body p{font-size:.88rem;color:var(--gray);margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.3rem;border-top:1px solid var(--gray-lt);font-size:.82rem;color:var(--gray)}
+.read-more{color:var(--primary);font-weight:600;font-size:.85rem;transition:var(--transition)}
+.read-more:hover{color:var(--primary-dk)}
+.side-articles{display:flex;flex-direction:column;gap:1rem}
+/* === Categories === */
+.categories{background:var(--light)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.cat-card{background:var(--white);border-radius:var(--radius);padding:1.8rem 1.2rem;text-align:center;box-shadow:var(--shadow);border:1px solid var(--gray-lt);transition:var(--transition);cursor:pointer}
+.cat-card:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:0 8px 30px rgba(26,115,232,.15)}
+.cat-icon{font-size:2.2rem;margin-bottom:.8rem}
+.cat-card h4{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.3rem}
+.cat-card p{font-size:.82rem;color:var(--gray)}
+</style>
+  <style>
+/* === Multimedia === */
+.multimedia{background:var(--white)}
+.media-grid{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
+.video-wrapper{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.video-placeholder{background:linear-gradient(135deg,#1e1e2e,#2a2a3d);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:1rem;position:relative}
+.play-btn{width:70px;height:70px;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:var(--transition)}
+.play-btn:hover{background:var(--primary);border-color:var(--primary);transform:scale(1.1)}
+.video-placeholder p{font-size:.9rem;color:#94a3b8}
+.video-info{padding:1.2rem;background:var(--white)}
+.video-info h3{font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
+.video-info p{font-size:.88rem;color:var(--gray)}
+.social-feeds{display:flex;flex-direction:column;gap:1rem}
+.social-card{background:var(--light);border-radius:var(--radius);padding:1.2rem;border:1px solid var(--gray-lt)}
+.social-card-header{display:flex;align-items:center;gap:10px;margin-bottom:.8rem}
+.social-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;font-weight:700}
+.si-yt{background:#ff0000}
+.si-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.si-tt{background:#000}
+.si-x{background:#000}
+.social-card h4{font-size:.9rem;font-weight:700}
+.social-card p{font-size:.82rem;color:var(--gray);margin-bottom:.8rem}
+/* === Newsletter === */
+.newsletter{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dk) 100%);color:#fff;padding:4rem 0;text-align:center}
+.newsletter h2{font-size:2rem;font-weight:800;margin-bottom:.5rem}
+.newsletter p{color:#bfdbfe;margin-bottom:2rem;font-size:1.05rem}
+.newsletter-form{display:flex;gap:.8rem;max-width:480px;margin:0 auto}
+.newsletter-form input{flex:1;padding:.8rem 1.2rem;border-radius:8px;border:none;font-size:.95rem;outline:none}
+/* === Footer === */
+footer{background:var(--dark);color:#cbd5e1;padding:4rem 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .nav-logo{margin-bottom:1rem}
+.footer-brand p{font-size:.9rem;color:#94a3b8;line-height:1.7;margin-bottom:1.2rem}
+.social-links{display:flex;gap:.6rem}
+.social-link{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#94a3b8;transition:var(--transition)}
+.social-link:hover{background:var(--primary);color:#fff}
+.footer-col h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--primary);display:inline-block}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{font-size:.88rem;color:#94a3b8;transition:var(--transition)}
+.footer-col ul li a:hover{color:var(--accent);padding-left:4px}
+.footer-bottom{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:#64748b}
+/* === Responsive === */
+@media(max-width:1024px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  section{padding:3.5rem 0}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;border-bottom:1px solid var(--gray-lt);box-shadow:0 8px 20px rgba(0,0,0,.1);gap:.3rem}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:.7rem 1rem}
+  .nav-toggle{display:flex}
+  .navbar{position:relative}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero-stats{gap:1.2rem}
+  .articles-grid{grid-template-columns:1fr}
+  .media-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .newsletter-form{flex-direction:column}
+  .section-title{font-size:1.6rem}
+}
+@media(max-width:480px){
+  .hero h1{font-size:1.8rem}
+  .hero-btns{flex-direction:column}
+  .hero-stats{flex-wrap:wrap;gap:1rem}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">IN</div>
+        Info<span>Nesia</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="konten.html">Artikel</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+      <div class="nav-toggle" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BREAKING NEWS TICKER ===== -->
+  <div class="ticker-wrap">
+    <div class="container">
+      <div class="ticker-inner">
+        <span class="ticker-label">🔴 Breaking</span>
+        <span class="ticker-text">
+          Teknologi AI Semakin Canggih di 2025 &nbsp;|&nbsp;
+          Indonesia Raih Peringkat Literasi Digital Terbaik ASEAN &nbsp;|&nbsp;
+          Inovasi Energi Terbarukan Terus Berkembang &nbsp;|&nbsp;
+          Pendidikan Digital Jadi Prioritas Nasional &nbsp;|&nbsp;
+          Startup Lokal Tembus Pasar Global
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-tag">📰 Media Informasi Terpercaya</div>
+          <h1>Informasi <span class="highlight">Akurat</span> &amp;<br>Terkini untuk Anda</h1>
+          <p>InfoNesia hadir sebagai platform media informasi digital yang menyajikan berita, artikel edukatif, dan konten berkualitas seputar teknologi, sains, kesehatan, dan pendidikan.</p>
+          <div class="hero-btns">
+            <a href="konten.html" class="btn btn-primary">Baca Artikel</a>
+            <a href="tentang.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Tentang Kami</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><h3>50+</h3><p>Artikel Tersedia</p></div>
+            <div class="stat-item"><h3>8</h3><p>Kategori Topik</p></div>
+            <div class="stat-item"><h3>100%</h3><p>Konten Original</p></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="hero-card-icon blue">💻</div>
+              <div><h4>Teknologi &amp; Inovasi</h4><p>Update terbaru dunia tech</p></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="hero-card-icon orange">🔬</div>
+              <div><h4>Sains &amp; Penelitian</h4><p>Temuan ilmiah terkini</p></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="hero-card-icon green">🎓</div>
+              <div><h4>Pendidikan Digital</h4><p>Sumber belajar berkualitas</p></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="hero-card-icon blue">🌿</div>
+              <div><h4>Lingkungan &amp; Alam</h4><p>Isu lingkungan terkini</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED ARTICLES ===== -->
+  <section class="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Artikel Pilihan</span>
+        <h2 class="section-title">Berita &amp; Informasi Terkini</h2>
+        <p class="section-subtitle">Kumpulan artikel terpilih yang informatif dan edukatif</p>
+      </div>
+      <div class="articles-grid">
+        <div class="article-card featured-main">
+          <div class="card-img"><div class="card-img-placeholder img-tech">💻</div></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat">Teknologi</span><span>📅 15 Mei 2025</span><span>⏱ 5 menit baca</span></div>
+            <h3>Kecerdasan Buatan (AI) Mengubah Cara Kita Bekerja dan Belajar</h3>
+            <p>Perkembangan kecerdasan buatan yang pesat membawa perubahan besar dalam berbagai sektor kehidupan. Dari otomatisasi pekerjaan hingga personalisasi pendidikan, AI kini menjadi bagian tak terpisahkan dari kehidupan modern.</p>
+            <a href="konten.html" class="read-more">Baca Selengkapnya →</a>
+          </div>
+          <div class="card-footer"><span>✍️ Redaksi InfoNesia</span><span>👁 2.4k views</span></div>
+        </div>
+        <div class="side-articles">
+          <div class="article-card">
+            <div class="card-img"><div class="card-img-placeholder img-science">🔬</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Sains</span><span>📅 14 Mei 2025</span></div>
+              <h3>Penemuan Baru: Vaksin mRNA untuk Kanker Mulai Diuji Klinis</h3>
+              <p>Para ilmuwan berhasil mengembangkan vaksin berbasis mRNA yang menjanjikan untuk pengobatan kanker stadium awal.</p>
+              <a href="konten.html" class="read-more">Baca →</a>
+            </div>
+          </div>
+          <div class="article-card">
+            <div class="card-img"><div class="card-img-placeholder img-edu">🎓</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Pendidikan</span><span>📅 13 Mei 2025</span></div>
+              <h3>Platform E-Learning Indonesia Capai 10 Juta Pengguna Aktif</h3>
+              <p>Ekosistem pendidikan digital Indonesia terus berkembang pesat dengan berbagai inovasi pembelajaran online.</p>
+              <a href="konten.html" class="read-more">Baca →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="konten.html" class="btn btn-outline">Lihat Semua Artikel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Jelajahi</span>
+        <h2 class="section-title">Kategori Informasi</h2>
+        <p class="section-subtitle">Temukan informasi sesuai minat dan kebutuhan Anda</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card"><div class="cat-icon">💻</div><h4>Teknologi</h4><p>12 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">🔬</div><h4>Sains</h4><p>9 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">🏥</div><h4>Kesehatan</h4><p>8 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">🎓</div><h4>Pendidikan</h4><p>11 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">🌿</div><h4>Lingkungan</h4><p>7 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">🌐</div><h4>Digital</h4><p>10 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">💡</div><h4>Inovasi</h4><p>6 Artikel</p></div>
+        <div class="cat-card"><div class="cat-icon">📊</div><h4>Data &amp; Riset</h4><p>5 Artikel</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MULTIMEDIA ===== -->
+  <section class="multimedia">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Multimedia</span>
+        <h2 class="section-title">Video &amp; Media Sosial</h2>
+        <p class="section-subtitle">Konten multimedia pilihan dari berbagai platform</p>
+      </div>
+      <div class="media-grid">
+        <div>
+          <div class="video-wrapper">
+            <div class="video-placeholder">
+              <div class="play-btn">▶</div>
+              <p>Video: Masa Depan Teknologi Indonesia 2025</p>
+            </div>
+          </div>
+          <div class="video-info">
+            <h3>Masa Depan Teknologi Indonesia 2025</h3>
+            <p>Diskusi mendalam tentang perkembangan teknologi dan dampaknya bagi masyarakat Indonesia. Durasi: 18:42 | YouTube – InfoNesia Channel</p>
+          </div>
+        </div>
+        <div class="social-feeds">
+          <div class="social-card">
+            <div class="social-card-header"><div class="social-icon si-yt">▶</div><div><h4>YouTube</h4></div></div>
+            <p>Tonton video edukatif dan dokumenter terbaru di channel YouTube kami.</p>
+            <a href="#" class="btn btn-outline" style="font-size:.82rem;padding:.4rem 1rem;">Kunjungi Channel</a>
+          </div>
+          <div class="social-card">
+            <div class="social-card-header"><div class="social-icon si-ig">📷</div><div><h4>Instagram</h4></div></div>
+            <p>Ikuti infografis dan konten visual menarik di Instagram @infonesia.id</p>
+            <a href="#" class="btn btn-outline" style="font-size:.82rem;padding:.4rem 1rem;">Follow Sekarang</a>
+          </div>
+          <div class="social-card">
+            <div class="social-card-header"><div class="social-icon si-tt">♪</div><div><h4>TikTok</h4></div></div>
+            <p>Konten edukasi singkat dan menarik di TikTok @infonesia.id</p>
+            <a href="#" class="btn btn-outline" style="font-size:.82rem;padding:.4rem 1rem;">Tonton TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>📬 Berlangganan Newsletter</h2>
+      <p>Dapatkan artikel terbaru langsung di kotak masuk email Anda. Gratis!</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Masukkan alamat email Anda..." />
+        <button type="submit" class="btn btn-accent">Berlangganan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon">IN</div>Info<span>Nesia</span></a>
+          <p>Platform media informasi digital yang menyajikan konten edukatif, akurat, dan terpercaya untuk masyarakat Indonesia.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">▶</a>
+            <a href="#" class="social-link">📷</a>
+            <a href="#" class="social-link">♪</a>
+            <a href="#" class="social-link">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="konten.html">Artikel</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="konten.html">Teknologi</a></li>
+            <li><a href="konten.html">Sains</a></li>
+            <li><a href="konten.html">Kesehatan</a></li>
+            <li><a href="konten.html">Pendidikan</a></li>
+            <li><a href="konten.html">Lingkungan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat &amp; Ketentuan</a></li>
+            <li><a href="#">Pedoman Media</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 InfoNesia. Dibuat untuk Tugas Mata Kuliah Teknologi Informasi.</p>
+        <p>Designed with ❤️ by Mahasiswa TI</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+  </script>
+</body>
+</html>

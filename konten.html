@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel – InfoNesia</title>
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a73e8;--primary-dk:#1558b0;--accent:#f4a261;
+  --dark:#1e1e2e;--dark2:#2a2a3d;--light:#f8f9fc;--white:#ffffff;
+  --gray:#6b7280;--gray-lt:#e5e7eb;--text:#1f2937;
+  --radius:12px;--shadow:0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.15);--transition:0.3s ease;
+  --font-main:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-main);color:var(--text);background:var(--light);line-height:1.7;font-size:16px}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}ul{list-style:none}section{padding:5rem 0}
+.container{width:90%;max-width:1200px;margin:0 auto}
+.section-title{font-size:2rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.section-subtitle{color:var(--gray);font-size:1.05rem;margin-bottom:2.5rem}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.badge{display:inline-block;background:var(--primary);color:#fff;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;transition:var(--transition);border:none}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dk);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}.btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:#e08c4a;transform:translateY(-2px)}
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--gray-lt);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;color:var(--primary)}
+.nav-logo span{color:var(--accent)}
+.nav-logo .logo-icon{width:38px;height:38px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:.3rem}
+.nav-links a{padding:.45rem 1rem;border-radius:8px;font-weight:500;font-size:.95rem;color:var(--text);transition:var(--transition)}
+.nav-links a:hover,.nav-links a.active{background:var(--primary);color:#fff}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:26px;height:3px;background:var(--dark);border-radius:3px;transition:var(--transition)}
+/* Page Header */
+.page-header{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);color:#fff;padding:4rem 0 3rem;text-align:center;position:relative;overflow:hidden}
+.page-header h1{font-size:2.5rem;font-weight:800;margin-bottom:.5rem;position:relative}
+.page-header p{color:#94a3b8;font-size:1.05rem;position:relative}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;font-size:.85rem;color:#64748b;position:relative}
+.breadcrumb a{color:#93c5fd}.breadcrumb a:hover{color:#fff}
+/* Filter */
+.articles-filter{background:var(--white);padding:2rem 0;border-bottom:1px solid var(--gray-lt)}
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-tab{padding:.5rem 1.2rem;border-radius:20px;font-size:.88rem;font-weight:600;cursor:pointer;border:2px solid var(--gray-lt);background:var(--white);color:var(--gray);transition:var(--transition)}
+.filter-tab:hover,.filter-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* Articles Layout */
+.articles-main{background:var(--light)}
+.articles-layout{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
+.articles-list{display:flex;flex-direction:column;gap:1.5rem}
+.article-list-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--gray-lt);display:grid;grid-template-columns:200px 1fr;transition:var(--transition)}
+.article-list-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card-img{height:180px;overflow:hidden;position:relative}
+.article-list-card .card-img{height:100%;min-height:160px}
+.card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.card-img-placeholder::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.5))}
+.img-tech{background:linear-gradient(135deg,#1a73e8,#0d47a1)}
+.img-science{background:linear-gradient(135deg,#16a34a,#064e3b)}
+.img-health{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+.img-edu{background:linear-gradient(135deg,#7c3aed,#3b0764)}
+.img-env{background:linear-gradient(135deg,#059669,#064e3b)}
+.img-digital{background:linear-gradient(135deg,#0891b2,#0c4a6e)}
+.article-list-card .card-body{padding:1.5rem}
+.article-list-card .card-body h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;color:var(--dark)}
+.article-list-card .card-body p{font-size:.88rem;color:var(--gray);margin-bottom:1rem}
+.card-meta{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;font-size:.82rem;color:var(--gray)}
+.card-meta .cat{background:#eff6ff;color:var(--primary);padding:2px 8px;border-radius:4px;font-weight:600}
+/* Sidebar */
+.sidebar{display:flex;flex-direction:column;gap:1.5rem}
+.sidebar-widget{background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--gray-lt)}
+.widget-title{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:2px solid var(--primary)}
+.popular-list{display:flex;flex-direction:column;gap:.8rem}
+.popular-item{display:flex;gap:.8rem;align-items:flex-start}
+.pop-num{width:28px;height:28px;flex-shrink:0;background:var(--primary);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.popular-item h5{font-size:.88rem;font-weight:600;color:var(--dark);margin-bottom:.2rem;line-height:1.4}
+.popular-item span{font-size:.78rem;color:var(--gray)}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{background:var(--light);color:var(--gray);font-size:.8rem;padding:4px 12px;border-radius:20px;border:1px solid var(--gray-lt);transition:var(--transition);cursor:pointer}
+.tag:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* Infographic */
+.infographic{background:var(--white)}
+.infographic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.info-card{background:var(--light);border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;border:1px solid var(--gray-lt);transition:var(--transition)}
+.info-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.info-number{font-size:3rem;font-weight:900;color:var(--primary);line-height:1;margin-bottom:.3rem}
+.info-card h4{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--dark)}
+.info-card p{font-size:.85rem;color:var(--gray)}
+/* Newsletter */
+.newsletter{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dk) 100%);color:#fff;padding:4rem 0;text-align:center}
+.newsletter h2{font-size:2rem;font-weight:800;margin-bottom:.5rem}
+.newsletter p{color:#bfdbfe;margin-bottom:2rem;font-size:1.05rem}
+.newsletter-form{display:flex;gap:.8rem;max-width:480px;margin:0 auto}
+.newsletter-form input{flex:1;padding:.8rem 1.2rem;border-radius:8px;border:none;font-size:.95rem;outline:none}
+/* Footer */
+footer{background:var(--dark);color:#cbd5e1;padding:4rem 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .nav-logo{margin-bottom:1rem}
+.footer-brand p{font-size:.9rem;color:#94a3b8;line-height:1.7;margin-bottom:1.2rem}
+.social-links{display:flex;gap:.6rem}
+.social-link{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#94a3b8;transition:var(--transition)}
+.social-link:hover{background:var(--primary);color:#fff}
+.footer-col h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--primary);display:inline-block}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{font-size:.88rem;color:#94a3b8;transition:var(--transition)}
+.footer-col ul li a:hover{color:var(--accent);padding-left:4px}
+.footer-bottom{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:#64748b}
+/* Responsive */
+@media(max-width:1024px){.infographic-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  section{padding:3.5rem 0}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;border-bottom:1px solid var(--gray-lt);box-shadow:0 8px 20px rgba(0,0,0,.1);gap:.3rem}
+  .nav-links.open{display:flex}.nav-links a{width:100%;padding:.7rem 1rem}
+  .nav-toggle{display:flex}.navbar{position:relative}
+  .articles-layout{grid-template-columns:1fr}
+  .article-list-card{grid-template-columns:1fr}
+  .article-list-card .card-img{height:180px}
+  .infographic-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .newsletter-form{flex-direction:column}
+  .section-title{font-size:1.6rem}.page-header h1{font-size:1.8rem}
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">IN</div>Info<span>Nesia</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="konten.html" class="active">Artikel</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+      <div class="nav-toggle" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Artikel &amp; Informasi</h1>
+      <p>Kumpulan artikel edukatif dan informatif pilihan redaksi</p>
+      <div class="breadcrumb"><a href="index.html">Beranda</a><span>›</span><span>Artikel</span></div>
+    </div>
+  </div>
+
+  <!-- ===== FILTER TABS ===== -->
+  <div class="articles-filter">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-tab active">Semua</button>
+        <button class="filter-tab">Teknologi</button>
+        <button class="filter-tab">Sains</button>
+        <button class="filter-tab">Kesehatan</button>
+        <button class="filter-tab">Pendidikan</button>
+        <button class="filter-tab">Lingkungan</button>
+        <button class="filter-tab">Digital</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ARTICLES MAIN ===== -->
+  <section class="articles-main">
+    <div class="container">
+      <div class="articles-layout">
+        <div class="articles-list">
+
+          <article class="article-list-card">
+            <div class="card-img"><div class="card-img-placeholder img-tech">💻</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Teknologi</span><span>📅 15 Mei 2025</span><span>⏱ 5 menit</span></div>
+              <h3>Kecerdasan Buatan (AI) Mengubah Cara Kita Bekerja dan Belajar</h3>
+              <p>Perkembangan kecerdasan buatan yang pesat membawa perubahan besar dalam berbagai sektor kehidupan. Dari otomatisasi pekerjaan hingga personalisasi pendidikan, AI kini menjadi bagian tak terpisahkan dari kehidupan modern. Model bahasa besar seperti GPT dan Gemini telah membuktikan kemampuan luar biasa dalam membantu manusia menyelesaikan berbagai tugas kompleks.</p>
+              <a href="#" class="btn btn-primary" style="font-size:.85rem;padding:.5rem 1.2rem;">Baca Selengkapnya</a>
+            </div>
+          </article>
+
+          <article class="article-list-card">
+            <div class="card-img"><div class="card-img-placeholder img-science">🔬</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Sains</span><span>📅 14 Mei 2025</span><span>⏱ 4 menit</span></div>
+              <h3>Penemuan Baru: Vaksin mRNA untuk Kanker Mulai Diuji Klinis</h3>
+              <p>Para ilmuwan dari berbagai universitas terkemuka berhasil mengembangkan vaksin berbasis teknologi mRNA yang menjanjikan untuk pengobatan kanker stadium awal. Uji klinis fase pertama menunjukkan hasil yang sangat menggembirakan dengan tingkat respons imun yang tinggi dan efek samping minimal pada pasien.</p>
+              <a href="#" class="btn btn-primary" style="font-size:.85rem;padding:.5rem 1.2rem;">Baca Selengkapnya</a>
+            </div>
+          </article>
+
+          <article class="article-list-card">
+            <div class="card-img"><div class="card-img-placeholder img-health">🏥</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Kesehatan</span><span>📅 13 Mei 2025</span><span>⏱ 6 menit</span></div>
+              <h3>Pentingnya Kesehatan Mental di Era Digital: Panduan Praktis</h3>
+              <p>Di tengah gempuran informasi dan tekanan sosial media, kesehatan mental menjadi isu yang semakin krusial. Artikel ini membahas strategi praktis untuk menjaga keseimbangan mental di era digital, mulai dari digital detox, mindfulness, hingga cara membangun batasan sehat dengan teknologi.</p>
+              <a href="#" class="btn btn-primary" style="font-size:.85rem;padding:.5rem 1.2rem;">Baca Selengkapnya</a>
+            </div>
+          </article>
+
+          <article class="article-list-card">
+            <div class="card-img"><div class="card-img-placeholder img-edu">🎓</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Pendidikan</span><span>📅 12 Mei 2025</span><span>⏱ 5 menit</span></div>
+              <h3>Platform E-Learning Indonesia Capai 10 Juta Pengguna Aktif</h3>
+              <p>Ekosistem pendidikan digital Indonesia terus berkembang pesat. Berbagai platform e-learning lokal kini telah berhasil menjangkau jutaan pelajar dari Sabang sampai Merauke. Inovasi dalam metode pembelajaran adaptif dan gamifikasi menjadi kunci keberhasilan platform-platform ini.</p>
+              <a href="#" class="btn btn-primary" style="font-size:.85rem;padding:.5rem 1.2rem;">Baca Selengkapnya</a>
+            </div>
+          </article>
+
+          <article class="article-list-card">
+            <div class="card-img"><div class="card-img-placeholder img-env">🌿</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Lingkungan</span><span>📅 11 Mei 2025</span><span>⏱ 4 menit</span></div>
+              <h3>Energi Surya: Solusi Hijau untuk Krisis Energi Global</h3>
+              <p>Teknologi panel surya terus mengalami perkembangan signifikan dengan efisiensi yang semakin meningkat dan biaya produksi yang terus menurun. Indonesia dengan potensi sinar matahari yang melimpah memiliki peluang besar untuk menjadi pemimpin energi terbarukan di kawasan Asia Tenggara.</p>
+              <a href="#" class="btn btn-primary" style="font-size:.85rem;padding:.5rem 1.2rem;">Baca Selengkapnya</a>
+            </div>
+          </article>
+
+          <article class="article-list-card">
+            <div class="card-img"><div class="card-img-placeholder img-digital">🌐</div></div>
+            <div class="card-body">
+              <div class="card-meta"><span class="cat">Digital</span><span>📅 10 Mei 2025</span><span>⏱ 7 menit</span></div>
+              <h3>Keamanan Siber 2025: Ancaman Baru dan Cara Melindungi Diri</h3>
+              <p>Serangan siber semakin canggih dengan memanfaatkan AI untuk melancarkan phishing, ransomware, dan social engineering. Artikel ini mengulas ancaman keamanan digital terbaru dan memberikan panduan komprehensif tentang cara melindungi data pribadi dan aset digital Anda.</p>
+              <a href="#" class="btn btn-primary" style="font-size:.85rem;padding:.5rem 1.2rem;">Baca Selengkapnya</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-widget">
+            <h3 class="widget-title">Artikel Populer</h3>
+            <div class="popular-list">
+              <div class="popular-item"><div class="pop-num">1</div><div><h5>AI Mengubah Dunia Kerja Modern</h5><span>👁 2.4k views</span></div></div>
+              <div class="popular-item"><div class="pop-num">2</div><div><h5>Vaksin mRNA untuk Kanker</h5><span>👁 1.8k views</span></div></div>
+              <div class="popular-item"><div class="pop-num">3</div><div><h5>Kesehatan Mental di Era Digital</h5><span>👁 1.5k views</span></div></div>
+              <div class="popular-item"><div class="pop-num">4</div><div><h5>E-Learning 10 Juta Pengguna</h5><span>👁 1.2k views</span></div></div>
+              <div class="popular-item"><div class="pop-num">5</div><div><h5>Energi Surya Solusi Hijau</h5><span>👁 980 views</span></div></div>
+            </div>
+          </div>
+          <div class="sidebar-widget">
+            <h3 class="widget-title">Kategori</h3>
+            <div class="tag-cloud">
+              <span class="tag">💻 Teknologi (12)</span>
+              <span class="tag">🔬 Sains (9)</span>
+              <span class="tag">🏥 Kesehatan (8)</span>
+              <span class="tag">🎓 Pendidikan (11)</span>
+              <span class="tag">🌿 Lingkungan (7)</span>
+              <span class="tag">🌐 Digital (10)</span>
+              <span class="tag">💡 Inovasi (6)</span>
+              <span class="tag">📊 Data (5)</span>
+            </div>
+          </div>
+          <div class="sidebar-widget" style="background:linear-gradient(135deg,var(--primary),var(--primary-dk));color:#fff;border:none;">
+            <h3 style="color:#fff;font-size:1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:2px solid rgba(255,255,255,.3);">📬 Newsletter</h3>
+            <p style="font-size:.85rem;color:#bfdbfe;margin-bottom:1rem;">Dapatkan artikel terbaru langsung di email Anda.</p>
+            <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:.6rem;">
+              <input type="email" placeholder="Email Anda..." style="padding:.6rem .8rem;border-radius:6px;border:none;font-size:.85rem;outline:none;" />
+              <button type="submit" class="btn btn-accent" style="font-size:.85rem;padding:.5rem;">Daftar</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INFOGRAPHIC ===== -->
+  <section class="infographic">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Infografis</span>
+        <h2 class="section-title">Fakta &amp; Data Menarik</h2>
+        <p class="section-subtitle">Statistik dan fakta penting seputar teknologi dan informasi di Indonesia</p>
+      </div>
+      <div class="infographic-grid">
+        <div class="info-card"><div class="info-number">77%</div><h4>Pengguna Internet</h4><p>Persentase penduduk Indonesia yang menggunakan internet pada 2025</p></div>
+        <div class="info-card"><div class="info-number">212 Jt</div><h4>Pengguna Aktif</h4><p>Jumlah pengguna internet aktif di Indonesia</p></div>
+        <div class="info-card"><div class="info-number">8 Jam</div><h4>Rata-rata Online</h4><p>Rata-rata waktu yang dihabiskan online per hari oleh orang Indonesia</p></div>
+        <div class="info-card"><div class="info-number">89%</div><h4>Akses via Mobile</h4><p>Mayoritas pengguna internet Indonesia mengakses melalui smartphone</p></div>
+        <div class="info-card"><div class="info-number">4.2 Jt</div><h4>Startup Digital</h4><p>Jumlah startup digital yang beroperasi di Indonesia</p></div>
+        <div class="info-card"><div class="info-number">#5</div><h4>Pasar Digital</h4><p>Peringkat Indonesia sebagai pasar digital terbesar di dunia</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>📬 Berlangganan Newsletter</h2>
+      <p>Dapatkan artikel terbaru langsung di kotak masuk email Anda. Gratis!</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Masukkan alamat email Anda..." />
+        <button type="submit" class="btn btn-accent">Berlangganan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon">IN</div>Info<span>Nesia</span></a>
+          <p>Platform media informasi digital yang menyajikan konten edukatif, akurat, dan terpercaya untuk masyarakat Indonesia.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">▶</a><a href="#" class="social-link">📷</a>
+            <a href="#" class="social-link">♪</a><a href="#" class="social-link">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul><li><a href="index.html">Beranda</a></li><li><a href="tentang.html">Tentang Kami</a></li><li><a href="konten.html">Artikel</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kategori</h4>
+          <ul><li><a href="#">Teknologi</a></li><li><a href="#">Sains</a></li><li><a href="#">Kesehatan</a></li><li><a href="#">Pendidikan</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informasi</h4>
+          <ul><li><a href="#">Kebijakan Privasi</a></li><li><a href="#">Syarat &amp; Ketentuan</a></li><li><a href="#">Pedoman Media</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 InfoNesia. Dibuat untuk Tugas Mata Kuliah Teknologi Informasi.</p>
+        <p>Designed with ❤️ by Mahasiswa TI</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+    document.querySelectorAll('.filter-tab').forEach(tab=>{
+      tab.addEventListener('click',function(){
+        document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
